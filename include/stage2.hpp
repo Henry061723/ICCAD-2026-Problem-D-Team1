@@ -7,8 +7,10 @@ using Clock = std::chrono::steady_clock;
 struct Options {
     double alpha=.4, beta=.3, gamma=.3;
     double seconds=540, fixedArea=0;
-    std::size_t maxTrials=20000, maxInsertions=1000;
-    int passes=8;
+    //std::size_t maxTrials=20000, maxInsertions=1000;
+    //int passes=8;
+    std::size_t maxTrials=1000000000, maxInsertions=1000000;
+    int passes=10000;
     bool optimize=true;
 };
 struct Evaluation {

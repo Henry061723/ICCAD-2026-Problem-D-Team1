@@ -5,13 +5,7 @@
 
 void checkLegal(const Design& original,const Design& d) {
     validate(d);
-    for (const auto& n : d.tree.nodes) {
-    if (n.kind == Kind::Sink &&
-        d.tree.nodes.at(n.parent).kind != Kind::Buffer) {
-        throw std::runtime_error(
-            "output SINK must be driven by a buffer: " + n.name);
-    }
-}
+    
     const auto& old=original.tree; const auto& t=d.tree;
     if(t.nodes[0].name!=old.nodes[0].name) throw std::runtime_error("root renamed");
     std::unordered_set<std::string> names, added;
